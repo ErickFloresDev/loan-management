@@ -1,0 +1,52 @@
+{
+  "loans": [
+    {
+      "id": "ML001",
+      "clientId": "C001",
+      "clientLevel": 2,
+      "amount": 100,
+      "totalAmount": 105,
+      "amountPaid": 105,
+      "remainingBalance": 0,
+      "status": "paid",
+      "startDate": "2024-01-10",
+      "endDate": "2024-02-10"
+    },
+    {
+      "id": "ML002",
+      "clientId": "C002",
+      "clientLevel": 1,
+      "amount": 50,
+      "totalAmount": 52,
+      "amountPaid": 52,
+      "remainingBalance": 0,
+      "status": "paid",
+      "startDate": "2024-02-15",
+      "endDate": "2024-03-15"
+    },
+    {
+      "id": "ML003",
+      "clientId": "C003",
+      "clientLevel": 3,
+      "amount": 150,
+      "totalAmount": 157,
+      "amountPaid": 0,
+      "remainingBalance": 157,
+      "status": "active",
+      "startDate": "2024-03-20",
+      "endDate": "2024-04-20"
+    },
+    {
+      "id": "ML004",
+      "clientId": "C005",
+      "clientLevel": 2,
+      "amount": 75,
+      "totalAmount": 79,
+      "amountPaid": 79,
+      "remainingBalance": 0,
+      "status": "paid",
+      "startDate": "2024-01-05",
+      "endDate": "2024-02-05"
+    }
+  ]
+}

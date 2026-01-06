@@ -1,0 +1,59 @@
+{
+  "clients": [
+    {
+      "id": "C001",
+      "name": "Cesar Gonzales Florian",
+      "phone": "903 456 789",
+      "document":"7654321",
+      "registerDate": "2024-01-15",
+      "loansPaid": 3,
+      "loansLate": 0,
+      "level": 2,
+      "status": "active"
+    },
+    {
+      "id": "C002",
+      "name": "Elias Samudio Porres",
+      "document":"7654008",
+      "phone": "934 805 123",
+      "registerDate": "2024-02-20",
+      "loansPaid": 1,
+      "loansLate": 1,
+      "level": 1,
+      "status": "active"
+    },
+    {
+      "id": "C003",
+      "name": "Luis Camacho Fernandez",
+      "document":"7654389",
+      "phone": "934 807 789",
+      "registerDate": "2023-11-10",
+      "loansPaid": 5,
+      "loansLate": 0,
+      "level": 3,
+      "status": "active"
+    },
+    {
+      "id": "C004",
+      "name": "Cecilia Torres Mendoza",
+      "document":"7654324",
+      "phone": "934 809 234",
+      "registerDate": "2024-03-05",
+      "loansPaid": 0,
+      "loansLate": 2,
+      "level": 1,
+      "status": "blocked"
+    },
+    {
+      "id": "C005",
+      "name": "Kasandra Levano Gutierrez",
+      "document":"7654320",
+      "phone": "934 810 567",
+      "registerDate": "2023-12-01",
+      "loansPaid": 4,
+      "loansLate": 0,
+      "level": 2,
+      "status": "active"
+    }
+  ]
+}

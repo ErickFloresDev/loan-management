@@ -1,0 +1,74 @@
+{
+  "loans": [
+    {
+      "id": "SL001",
+      "clientId": "C001",
+      "amount": 50000,
+      "monthlyInterest": 5,
+      "months": 12,
+      "totalAmount": 80000,
+      "amountPaid": 20000,
+      "remainingBalance": 60000,
+      "hasCollateral": true,
+      "status": "active",
+      "startDate": "2024-01-20",
+      "endDate": "2025-01-20"
+    },
+    {
+      "id": "SL002",
+      "clientId": "C001",
+      "amount": 75000,
+      "monthlyInterest": 4,
+      "months": 18,
+      "totalAmount": 129000,
+      "amountPaid": 129000,
+      "remainingBalance": 0,
+      "hasCollateral": false,
+      "status": "paid",
+      "startDate": "2023-07-15",
+      "endDate": "2025-01-15"
+    },
+    {
+      "id": "SL003",
+      "clientId": "C003",
+      "amount": 100000,
+      "monthlyInterest": 6,
+      "months": 24,
+      "totalAmount": 188000,
+      "amountPaid": 50000,
+      "remainingBalance": 138000,
+      "hasCollateral": true,
+      "status": "active",
+      "startDate": "2024-02-01",
+      "endDate": "2026-02-01"
+    },
+    {
+      "id": "SL004",
+      "clientId": "C002",
+      "amount": 30000,
+      "monthlyInterest": 8,
+      "months": 6,
+      "totalAmount": 44400,
+      "amountPaid": 44400,
+      "remainingBalance": 0,
+      "hasCollateral": false,
+      "status": "paid",
+      "startDate": "2023-10-01",
+      "endDate": "2024-04-01"
+    },
+    {
+      "id": "SL005",
+      "clientId": "C004",
+      "amount": 20000,
+      "monthlyInterest": 10,
+      "months": 3,
+      "totalAmount": 26000,
+      "amountPaid": 0,
+      "remainingBalance": 26000,
+      "hasCollateral": false,
+      "status": "overdue",
+      "startDate": "2024-10-01",
+      "endDate": "2025-01-01"
+    }
+  ]
+}

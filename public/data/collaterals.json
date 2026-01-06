@@ -1,0 +1,22 @@
+{
+  "collaterals": [
+    {
+      "id": "COL001",
+      "simpleLoanId": "SL001",
+      "clientId": "C001",
+      "type": "Equipment",
+      "description": "Motorcycle - Honda CT 125",
+      "estimatedValue": 150000,
+      "status": "active"
+    },
+    {
+      "id": "COL002",
+      "simpleLoanId": "SL003",
+      "clientId": "C003",
+      "type": "Electronics",
+      "description": "Solar Panel System - 5KW",
+      "estimatedValue": 250000,
+      "status": "active"
+    }
+  ]
+}
