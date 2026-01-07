@@ -121,7 +121,7 @@ export default function SimpleLoanDetailPage() {
         <div className="bg-primary text-primary-foreground p-6 sticky top-0 z-10">
 
           <div className="flex items-center justify-between">
-            <h1 className="text-xl font-bold break-words">{loan.id}</h1>
+            <h1 className="text-xl font-bold">{loan.id}</h1>
             <Button
               variant="ghost"
               size="icon"

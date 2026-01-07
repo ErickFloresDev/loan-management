@@ -10,7 +10,8 @@ import type {
   MicroLoanRule,
 } from "@/lib/data-loader"
 
-const API = process.env.NEXT_PUBLIC_API_APPSCRIPT!
+// Usar SIEMPRE el proxy
+const API = "/api/proxy"
 
 const swrOptions = {
   dedupingInterval: 300000,   // 5 minutos sin volver a llamar

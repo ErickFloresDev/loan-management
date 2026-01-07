@@ -51,5 +51,5 @@ export type Collateral = {
 export type MicroLoanRule = {
   id: string
   level: number
-  allowedAmounts: number[]
+  allowedAmounts:  number[] | string | number | null
 }

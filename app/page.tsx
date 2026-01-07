@@ -1,11 +1,13 @@
 "use client"
 
-import { useMemo } from "react"
+import { useMemo, useState } from "react"
 import { BottomNav } from "@/components/bottom-nav"
 import { StatCard } from "@/components/stat-card"
 import { LoanCard } from "@/components/loan-card"
 import { useClients, useSimpleLoans, useMicroLoans } from "@/hooks/useApi"
 import type { SimpleLoan, MicroLoan, Client } from "@/lib/data-loader"
+import { Card, CardContent } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
 
 export default function DashboardPage() {
   // Datos cacheados con SWR
@@ -17,7 +19,7 @@ export default function DashboardPage() {
   const error = clientsError || simpleError || microError
 
   // Procesamos datos (memoizado)
-  const { clients, simpleLoans, microLoans, activeLoans, totalMoneyLent, totalOutstanding } =
+  const { clients, simpleLoans, microLoans, activeLoans, paidLoans, overdueLoans, totalMoneyLent, totalOutstanding } =
     useMemo(() => {
       const clients: Client[] = clientsRes?.data ?? []
       const simpleLoans: SimpleLoan[] = simpleRes?.data ?? []
@@ -25,6 +27,8 @@ export default function DashboardPage() {
 
       const allLoans = [...simpleLoans, ...microLoans]
       const activeLoans = allLoans.filter((loan) => loan.status === "active")
+      const paidLoans = allLoans.filter((loan) => loan.status === "paid")
+      const overdueLoans = allLoans.filter((loan) => loan.status === "overdue")
 
       const totalMoneyLent =
         simpleLoans.reduce((sum, loan) => sum + loan.totalAmount, 0) +
@@ -40,10 +44,19 @@ export default function DashboardPage() {
         simpleLoans,
         microLoans,
         activeLoans,
+        paidLoans,
+        overdueLoans,
         totalMoneyLent,
         totalOutstanding,
       }
     }, [clientsRes, simpleRes, microRes])
+
+    // Estado para controlar cuántos préstamos mostrar
+    const [visibleCount, setVisibleCount] = useState(3)
+
+    const handleShowMore = () => {
+      setVisibleCount((prevCount) => prevCount + 3)
+    }
 
   if (loading) {
     return (
@@ -72,11 +85,30 @@ export default function DashboardPage() {
 
         {/* Stats */}
         <div className="p-4 space-y-3">
-          <StatCard
-            label="Préstamos Activos"
-            value={activeLoans.length}
-            variant="accent"
-          />
+          <h2 className="font-semibold text-sm mb-3">
+            Resumen de préstamos
+          </h2>
+          <div className="flex gap-4">
+            <Card className="w-full rounded-lg border-none p-4 px-0">
+              <CardContent>
+                <p className="text-xl text-center font-semibold mt-1">{activeLoans.length}</p>
+                <p className="text-xs text-center font-medium opacity-75">Activos</p>
+              </CardContent>
+            </Card>
+            <Card className="w-full rounded-lg border-none p-4 px-0">
+              <CardContent>
+                <p className="text-xl text-center font-semibold mt-1">{paidLoans.length}</p>
+                <p className="text-xs text-center font-medium opacity-75">Completados </p>
+              </CardContent>
+            </Card>
+            <Card className="w-full rounded-lg border-none p-4 px-0">
+              <CardContent>
+                <p className="text-xl text-center font-semibold mt-1">{overdueLoans.length}</p>
+                <p className="text-xs text-center font-medium opacity-75">atrasado</p>
+              </CardContent>
+            </Card>
+          </div>
+          
           <StatCard
             label="Dinero Total Préstado"
             value={totalMoneyLent.toLocaleString()}
@@ -87,6 +119,7 @@ export default function DashboardPage() {
             value={totalOutstanding.toLocaleString()}
             subtext="Total pendiente de pagos"
           />
+          
         </div>
 
         {/* Recent Loans */}
@@ -95,7 +128,7 @@ export default function DashboardPage() {
             Préstamos activos recientes
           </h2>
           <div className="space-y-3">
-            {activeLoans.slice(0, 3).map((loan) => {
+            {activeLoans.slice(0, visibleCount).map((loan) => {
               const client = clients.find((c) => c.id === loan.clientId)
               return (
                 <LoanCard
@@ -110,6 +143,15 @@ export default function DashboardPage() {
               )
             })}
           </div>
+          
+          <div className="flex justify-center">
+            {visibleCount < activeLoans.length && (
+              <Button onClick={handleShowMore} className="mt-4">
+                Ver más
+              </Button>
+            )}
+          </div>
+          
         </div>
       </div>
 

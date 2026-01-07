@@ -2,13 +2,13 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Home, Users, FileText, Settings } from "lucide-react"
+import { Home, Users, FileText, ReceiptText  } from "lucide-react"
 
 const NAV_ITEMS = [
   { href: "/", label: "Inicio", icon: Home },
   { href: "/clients", label: "Clientes", icon: Users },
-  { href: "/loans", label: "Prestamos", icon: FileText },
-  { href: "/settings", label: "Configuracion", icon: Settings },
+  { href: "/simple-view", label: "Simple", icon: FileText },
+  { href: "/micro-view", label: "Micro", icon: ReceiptText },
 ]
 
 export function BottomNav() {
